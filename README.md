@@ -93,7 +93,7 @@ Tout est décrit dans `infra/` avec **Terraform** et déployé sur AWS :
 *Chaque membre de l'équipe reçoit un rôle selon son domaine : administration, application, CI ou CD.*
 
 ### Pipeline CI — build n°30 dans Jenkins
-![Pipeline Jenkins CI](docs/images/Screenshot%20from%202026-11-15%2019-07-01.png)
+![Pipeline Jenkins CI](docs/images/Screenshot%20from%202026-11-15%2022-27-19.png)
 *Les 11 étapes réussies : Maven, npm, SonarQube, Quality Gate, Docker build, Trivy (fichiers et images), SBOM Syft, OWASP ZAP, publication et signature des images.*
 
 ### Déploiement continu — job `edugarde-cd`
