@@ -10,7 +10,7 @@ Projet d'équipe réalisé à TEK-UP University (cycle ingénieur, module DevSec
 | | |
 |---|---|
 | **Objectif** | Montrer une livraison sécurisée de bout en bout, du commit au cluster |
-| **Application** | Spring Boot (API), React (interface), MariaDB, authentification à deux facteurs |
+| **Application** | ackend Spring Boot 3.2.5 (Java 21, Maven), frontend React 19, MariaDB, authentification à deux facteurs |
 | **Infrastructure** | 2 serveurs AWS EC2 décrits avec Terraform, cluster k3s |
 | **CI** | Jenkins : build, analyse de code, scans de sécurité, SBOM, signature |
 | **CD** | GitOps avec Argo CD |
