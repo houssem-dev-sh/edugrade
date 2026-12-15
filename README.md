@@ -71,7 +71,7 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 *Du code source à la supervision : pipeline CI, GitOps, cluster k3s protégé par NetworkPolicy, Kyverno, Falco et Grafana (architecture cible de l'équipe).*
 
 ### Infrastructure as Code — Terraform apply
-![Terraform apply](docs/images/Screenshot%20from%202026-11-06%14-30-21.png)
+![Terraform apply](docs/images/Screenshot%20from%202026-11-06%2014-30-21.png)
 *`terraform apply` : création des instances EC2, des IP élastiques et des groupes de sécurité sur AWS.*
 
 ### Gestion des rôles Jenkins — définition des rôles
