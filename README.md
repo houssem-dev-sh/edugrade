@@ -100,7 +100,7 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 *Page de connexion avec authentification à deux facteurs.*
 
 ### Supervision — tableau de bord Grafana
-![Tableau de bord Grafana](ocs/images/Screenshot%20from%202026-11-23%2010-59-40.png)
+![Tableau de bord Grafana](docs/images/Screenshot%20from%202026-11-23%2010-59-40.png)
 *Tableau de bord Grafana du cluster : consommation CPU et mémoire, état des pods.*
 
 
