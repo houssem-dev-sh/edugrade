@@ -124,17 +124,7 @@ Tout est décrit dans `infra/` avec **Terraform** et déployé sur AWS :
 | `Jenkinsfile_cd` | Définition du pipeline CD |
 | `observability/`, `db/`, `docs/` | Politiques du pipeline, supervision, base de données, documentation |
 
-## Lancer l'application en local
 
-```bash
-cd app
-cp .env.example .env     # renseigner les valeurs (non versionné)
-docker compose up --build
-```
-
-## Équipe
-
-Houssem Ben Khammou · Sarra Ghliss · Eya Hamdi · Khalil Hnich
 
 Chaque membre a travaillé sur un domaine (application, CI, infrastructure et GitOps, supervision), avec une branche par tâche et des pull requests relues.
 
