@@ -67,31 +67,35 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 ## Captures
 
 ### Architecture DevSecOps
-![Architecture DevSecOps d'EduGrade](docs/images/Screenshot from 2026-11-18 12-44-56.png)
+![Architecture DevSecOps d'EduGrade](docs/images/Screenshot%20from%202026-11-18%2012-44-56.png)
 *Du code source à la supervision : pipeline CI, GitOps, cluster k3s protégé par NetworkPolicy, Kyverno, Falco et Grafana (architecture cible de l'équipe).*
 
 ### Gestion des rôles Jenkins — définition des rôles
-![Définition des rôles Jenkins](docs/images/Screenshot from 2026-11-15 22-02-51.png)(docs/images/Screenshot from 2026-11-15 22-05-05.png)
+![Définition des rôles Jenkins](docs/images/Screenshot%20from%202026-11-15%2022-05-05.png)
 *Plugin Role Strategy : 4 rôles globaux (`admin`, `app-developer`, `ci-engineer`, `cd-engineer`), chacun avec ses propres permissions sur Jenkins.*
 
+### Gestion des rôles Jenkins — attribution aux membres
+![Attribution des rôles aux membres](docs/images/Screenshot%20from%202026-11-15%2022-02-51.png)
+*Chaque membre de l'équipe reçoit un rôle selon son domaine : administration, application, CI ou CD.*
+
 ### Pipeline CI — build n°30 dans Jenkins
-![Pipeline Jenkins CI](docs/images/Screenshot from 2026-11-15 19-07-01.png)
+![Pipeline Jenkins CI](docs/images/Screenshot%20from%202026-11-15%2019-07-01.png)
 *Les 11 étapes réussies : Maven, npm, SonarQube, Quality Gate, Docker build, Trivy (fichiers et images), SBOM Syft, OWASP ZAP, publication et signature des images.*
 
 ### Déploiement continu — job `edugarde-cd`
-![Job Jenkins CD](docs/images/Screenshot from 2026-11-21 02-25-49.png)
+![Job Jenkins CD](docs/images/Screenshot%20from%202026-11-21%2002-25-49.png)
 *Le job récupère le dépôt GitOps, met à jour les tags d'images puis pousse le commit.*
 
 ### Application dans Argo CD
-![Argo CD](docs/images/Screenshot from 2026-11-23 02-09-21.png)
+![Argo CD](docs/images/Screenshot%20from%202026-11-23%2002-09-21.png)
 *Application `edugarde` synchronisée avec Git : backend, frontend et MariaDB (Deployments, ReplicaSets, pods, Services, Ingress, NetworkPolicy).*
 
 ### Application — page de connexion
-![Connexion à EduGrade](docs/images/Screenshot from 2026-11-23 03-05-50.png)
+![Connexion à EduGrade](docs/images/Screenshot%20from%202026-11-23%2003-05-50.png)
 *Page de connexion avec authentification à deux facteurs.*
 
 ### Supervision — tableau de bord Grafana
-![Tableau de bord Grafana](docs/images/Screenshot from 2026-11-23 10-59-40.png)
+![Tableau de bord Grafana](ocs/images/Screenshot%20from%202026-11-23%2010-59-40.png)
 *Tableau de bord Grafana du cluster : consommation CPU et mémoire, état des pods.*
 
 ### Infrastructure as Code — Terraform apply
