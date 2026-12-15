@@ -109,10 +109,11 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 | Dossier | Contenu |
 |---|---|
 | `app/` | Backend Spring Boot, frontend React, `docker-compose.yml` |
-| `infra/` | Code Terraform et scripts d'amorçage k3s |
+| `infra/` | Code Terraform et scripts d'amorçage k3s et Jenkins + SonarQube en Docker sur le worker  |
 | `gitops/` | Manifestes Kubernetes suivis par Argo CD |
 | `Jenkinsfile` | Définition du pipeline CI |
-| `pipeline/`, `observability/`, `db/`, `docs/` | Politiques du pipeline, supervision, base de données, documentation |
+| `Jenkinsfile_cd` | Définition du pipeline CD |
+| `observability/`, `db/`, `docs/` | Politiques du pipeline, supervision, base de données, documentation |
 
 ## Lancer l'application en local
 
