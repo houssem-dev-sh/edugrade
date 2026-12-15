@@ -70,6 +70,10 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 ![Architecture DevSecOps d'EduGrade](docs/images/Screenshot%20from%202026-11-18%2012-44-56.png)
 *Du code source à la supervision : pipeline CI, GitOps, cluster k3s protégé par NetworkPolicy, Kyverno, Falco et Grafana (architecture cible de l'équipe).*
 
+### Infrastructure as Code — Terraform apply
+![Terraform apply](docs/images/Screenshot%20from%202026-11-06%14-30-21.png)
+*`terraform apply` : création des instances EC2, des IP élastiques et des groupes de sécurité sur AWS.*
+
 ### Gestion des rôles Jenkins — définition des rôles
 ![Définition des rôles Jenkins](docs/images/Screenshot%20from%202026-11-15%2022-05-05.png)
 *Plugin Role Strategy : 4 rôles globaux (`admin`, `app-developer`, `ci-engineer`, `cd-engineer`), chacun avec ses propres permissions sur Jenkins.*
@@ -98,9 +102,6 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 ![Tableau de bord Grafana](ocs/images/Screenshot%20from%202026-11-23%2010-59-40.png)
 *Tableau de bord Grafana du cluster : consommation CPU et mémoire, état des pods.*
 
-### Infrastructure as Code — Terraform apply
-![Terraform apply](docs/images/terraform-apply.png)
-*`terraform apply` : création des instances EC2, des IP élastiques et des groupes de sécurité sur AWS.*
 
 ## Structure du dépôt
 
