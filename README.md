@@ -50,8 +50,17 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 
 ## Infrastructure et sécurité
 
-- **Terraform** : 2 instances EC2 (maître et worker k3s), IP élastiques, disque persistant pour Jenkins et SonarQube
-- **Aucun port ouvert sur Internet** : l'équipe accède aux outils par un réseau privé **Tailscale**
+Tout est décrit dans `infra/` avec **Terraform** et déployé sur AWS :
+
+| Ressource | Détail |
+|---|---|
+| Instance EC2 master | Ubuntu 22.04, k3s (control plane), disque 30 Go gp3, installation par script `user_data` |
+| Instance(s) EC2 worker | Ubuntu 22.04, disque 40 Go gp3, rejoint le master avec un jeton généré par Terraform |
+| IP élastiques | Une par instance, pour garder la même adresse après un redémarrage |
+| Groupe de sécurité `edugrade-sg` | SSH limité à une IP, trafic libre entre les nœuds (API k3s, VXLAN Calico), NodePort 30080 limité à l'adresse Tailscale |
+| Volume EBS 20 Go (gp3) | Données persistantes de Jenkins et SonarQube, protégé contre la suppression (`prevent_destroy`) |
+
+- **Accès restreint** : aucun service n'est ouvert à tout Internet. L'administration passe par SSH depuis une seule IP et par le réseau privé **Tailscale**
 - **Jenkins** : 4 rôles (un par membre), secrets chiffrés et masqués dans les journaux
 - **Kubernetes** : réseau **Calico**, NetworkPolicy sur le frontend et le backend, requêtes et limites de ressources
 - **Kyverno** installé pour le contrôle d'admission
@@ -73,7 +82,7 @@ Un second job Jenkins (`edugarde-cd`) met à jour les versions d'images dans le 
 ### Infrastructure as Code — Terraform apply
 ![Terraform apply](docs/images/Screenshot%20from%202026-11-06%2014-30-21.png)
 
-*`terraform apply` : création des instances EC2, des IP élastiques et des groupes de sécurité sur AWS.*
+*`terraform apply` : création des instances EC2 (master et worker), des IP élastiques, du groupe de sécurité et du volume EBS de données.*
 
 ### Gestion des rôles Jenkins — définition des rôles
 ![Définition des rôles Jenkins](docs/images/Screenshot%20from%202026-11-15%2022-05-05.png)
